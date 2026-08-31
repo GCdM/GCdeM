@@ -1,1 +1,1 @@
-set -gx ANTHROPIC_API_KEY ""
+set -gx OPENCODE_API_KEY ""
