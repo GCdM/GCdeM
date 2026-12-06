@@ -4,9 +4,14 @@ function spi --description 'Run pi in a Podman container with the current projec
         podman build --build-arg PI_VERSION="$ver" -t localhost/pi "$HOME/.pi/container"
         return
     end
+
+    set -l wt "$HOME/Code/.worktrees/"(string replace "$HOME/Code/" "" "$PWD")
+    mkdir -p "$wt"
+
     podman run --rm -it \
         -e TERM \
         -v "$HOME/.pi:/root/.pi" \
+        -v "$wt:$wt" \
         -v "$PWD:$PWD" \
         -w "$PWD" \
         localhost/pi $argv
